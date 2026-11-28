@@ -49,8 +49,15 @@ const services = [
 
 function Services() {
   const sectionRef = useRef(null);
+
   useEffect(() => {
+    // Force ScrollTrigger to recalculate positions after fonts/images load
+    const timer = setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 500);
+
     const ctx = gsap.context(() => {
+      // Heading Animation
       gsap.from(".services-heading", {
         y: 60,
         opacity: 0,
@@ -58,24 +65,22 @@ function Services() {
         ease: "power3.out",
       });
 
-      // 1. Immediately hide the cards and CTA before anything else happens
-      gsap.set(".service-card", { y: 60, autoAlpha: 0 });
-      gsap.set(".services-cta", { y: 40, autoAlpha: 0 });
-
-      // 2. Animate them in when scrolled to
-      gsap.to(".service-card", {
-        y: 0,
-        autoAlpha: 1,
-        duration: 0.9,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".services-grid",
-          start: "top 85%",
-          once: true,
-        },
+      // 1. Use ScrollTrigger.batch for reliable grid staggering
+      ScrollTrigger.batch(".service-card", {
+        start: "top 90%", // Trigger a bit earlier
+        once: true, // Fire only once
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            autoAlpha: 1,
+            duration: 0.9,
+            stagger: 0.15,
+            ease: "power3.out",
+            overwrite: true, // Prevents conflicts
+          }),
       });
 
+      // 2. CTA Animation
       gsap.to(".services-cta", {
         y: 0,
         autoAlpha: 1,
@@ -89,7 +94,10 @@ function Services() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      clearTimeout(timer);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -140,6 +148,9 @@ function Services() {
             return (
               <article
                 key={service.number}
+                // NOTE: Added inline styles for the initial hidden state here.
+                // This prevents GSAP from getting confused on mobile mounts.
+                style={{ opacity: 0, visibility: "hidden", transform: "translateY(60px)" }}
                 className="service-card group border border-black/20 bg-[#eee5d7] p-7 transition duration-500 hover:border-black hover:bg-[#151515] hover:text-[#f2ebdf] md:p-10"
               >
                 <div className="mb-12 flex items-center justify-between">
@@ -191,7 +202,11 @@ function Services() {
         </div>
 
         {/* CTA */}
-        <section className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28">
+        <section 
+          // Same initial hidden state here
+          style={{ opacity: 0, visibility: "hidden", transform: "translateY(40px)" }}
+          className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28"
+        >
           <p className="mb-5 text-xs uppercase tracking-[0.3em] text-white/60">
             Let's Create Something
           </p>
