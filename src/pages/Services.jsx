@@ -51,8 +51,10 @@ function Services() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Animate heading normally
+    let ctx = gsap.context(() => {
+      // Force refresh to fix mobile viewport height bugs
+      ScrollTrigger.refresh();
+
       gsap.from(".services-heading", {
         y: 60,
         opacity: 0,
@@ -60,27 +62,25 @@ function Services() {
         ease: "power3.out",
       });
 
-      // Use ScrollTrigger.batch for the cards
-      // We ONLY animate Y here, avoiding CSS transition conflicts
-      ScrollTrigger.batch(".service-card", {
-        start: "top 85%",
-        once: true,
-        onEnter: (batch) =>
-          gsap.fromTo(
-            batch,
-            { y: 60, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: 0.15,
-              ease: "power3.out",
-              overwrite: true,
-            }
-          ),
+      // Animate the WRAPPER, not the card itself
+      gsap.utils.toArray(".service-card-wrapper").forEach((wrapper, i) => {
+        gsap.fromTo(
+          wrapper,
+          { y: 60, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.9,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: wrapper,
+              start: "top 90%", // Fires when the top of the card hits 90% of screen
+              toggleActions: "play none none none",
+            },
+          }
+        );
       });
 
-      // Animate CTA
       gsap.fromTo(
         ".services-cta",
         { y: 40, opacity: 0 },
@@ -91,8 +91,8 @@ function Services() {
           ease: "power3.out",
           scrollTrigger: {
             trigger: ".services-cta",
-            start: "top 90%",
-            once: true,
+            start: "top 95%",
+            toggleActions: "play none none none",
           },
         }
       );
@@ -104,7 +104,7 @@ function Services() {
   return (
     <main
       ref={sectionRef}
-      className="min-h-screen bg-[#f2ebdf] px-5 pb-24 pt-20 text-[#151515] md:px-10 lg:px-16"
+      className="min-h-screen bg-[#f2ebdf] px-5 pb-24 pt-20 text-[#151515] md:px-10 lg:px-16 overflow-hidden"
     >
       <div className="mx-auto max-w-[1400px]">
         {/* Heading */}
@@ -147,65 +147,63 @@ function Services() {
             const Icon = service.icon;
 
             return (
-              <article
-                key={service.number}
-                className="service-card group border border-black/20 bg-[#eee5d7] p-7 transition duration-500 hover:border-black hover:bg-[#151515] hover:text-[#f2ebdf] md:p-10"
-                // Added opacity-0 here so GSAP explicitly takes control of it
-                style={{ opacity: 0 }} 
-              >
-                <div className="mb-12 flex items-center justify-between">
-                  <span className="text-sm tracking-widest text-black/50 transition group-hover:text-white/50">
-                    / {service.number}
-                  </span>
+              // NEW WRAPPER DIV HERE
+              <div key={service.number} className="service-card-wrapper">
+                <article
+                  // REMOVED transitions from opacity/transform here, kept hover colors
+                  className="group border border-black/20 bg-[#eee5d7] p-7 transition-colors duration-500 hover:border-black hover:bg-[#151515] hover:text-[#f2ebdf] md:p-10 h-full"
+                >
+                  <div className="mb-12 flex items-center justify-between">
+                    <span className="text-sm tracking-widest text-black/50 transition group-hover:text-white/50">
+                      / {service.number}
+                    </span>
 
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/20 transition group-hover:border-white/40">
-                    <Icon size={23} />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-black/20 transition group-hover:border-white/40">
+                      <Icon size={23} />
+                    </div>
                   </div>
-                </div>
 
-                <h2 className="mb-5 max-w-lg text-3xl font-bold uppercase leading-tight tracking-[-0.05em] md:text-4xl">
-                  {service.title}
-                </h2>
+                  <h2 className="mb-5 max-w-lg text-3xl font-bold uppercase leading-tight tracking-[-0.05em] md:text-4xl">
+                    {service.title}
+                  </h2>
 
-                <p className="mb-8 max-w-lg text-sm leading-7 text-black/65 transition group-hover:text-white/65 md:text-base">
-                  {service.description}
-                </p>
-
-                <div className="mb-9 border-t border-black/20 pt-6 transition group-hover:border-white/20">
-                  <p className="mb-4 text-[10px] uppercase tracking-[0.25em] text-black/50 transition group-hover:text-white/50">
-                    What We Offer
+                  <p className="mb-8 max-w-lg text-sm leading-7 text-black/65 transition group-hover:text-white/65 md:text-base">
+                    {service.description}
                   </p>
 
-                  <ul className="space-y-3">
-                    {service.details.map((detail) => (
-                      <li
-                        key={detail}
-                        className="flex items-center gap-3 text-sm"
-                      >
-                        <span className="h-1.5 w-1.5 rounded-full bg-black transition group-hover:bg-[#f2ebdf]" />
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                  <div className="mb-9 border-t border-black/20 pt-6 transition group-hover:border-white/20">
+                    <p className="mb-4 text-[10px] uppercase tracking-[0.25em] text-black/50 transition group-hover:text-white/50">
+                      What We Offer
+                    </p>
 
-                <Link
-                  to="/bookings"
-                  className="flex w-fit items-center gap-3 border-b border-black pb-2 text-xs uppercase tracking-[0.2em] transition group-hover:border-white"
-                >
-                  Book This Service
-                  <HiArrowUpRight size={17} />
-                </Link>
-              </article>
+                    <ul className="space-y-3">
+                      {service.details.map((detail) => (
+                        <li
+                          key={detail}
+                          className="flex items-center gap-3 text-sm"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-black transition group-hover:bg-[#f2ebdf]" />
+                          {detail}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    to="/bookings"
+                    className="flex w-fit items-center gap-3 border-b border-black pb-2 text-xs uppercase tracking-[0.2em] transition group-hover:border-white"
+                  >
+                    Book This Service
+                    <HiArrowUpRight size={17} />
+                  </Link>
+                </article>
+              </div>
             );
           })}
         </div>
 
         {/* CTA */}
-        <section 
-          style={{ opacity: 0 }}
-          className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28"
-        >
+        <section className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28">
           <p className="mb-5 text-xs uppercase tracking-[0.3em] text-white/60">
             Let's Create Something
           </p>
