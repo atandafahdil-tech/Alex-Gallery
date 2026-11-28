@@ -127,7 +127,7 @@ function Home() {
 
           <img
             className="mt-0 h-[450px] w-full object-cover md:mt-24 md:h-[650px]"
-            src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85"
+            src=""
             alt="Wedding photography"
             loading="lazy"
           />

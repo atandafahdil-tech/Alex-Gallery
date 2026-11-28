@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
@@ -60,27 +59,44 @@ function Services() {
         ease: "power3.out",
       });
 
-      gsap.from(".service-card", {
-        y: 60,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.15,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".services-grid",
-          start: "top 85%",
-        },
-      });
+      // Use fromTo with immediateRender: false + once so cards animate
+      // reliably regardless of when the trigger fires relative to mount.
+      gsap.fromTo(
+        ".service-card",
+        { y: 60, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.9,
+          stagger: 0.15,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: ".services-grid",
+            start: "top 85%",
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
 
-      gsap.from(".services-cta", {
-        y: 40,
-        opacity: 0,
-        duration: 0.9,
-        scrollTrigger: {
-          trigger: ".services-cta",
-          start: "top 90%",
-        },
-      });
+      gsap.fromTo(
+        ".services-cta",
+        { y: 40, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          immediateRender: false,
+          scrollTrigger: {
+            trigger: ".services-cta",
+            start: "top 90%",
+            once: true,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
@@ -92,7 +108,6 @@ function Services() {
       className="min-h-screen bg-[#f2ebdf] px-5 pb-24 pt-20 text-[#151515] md:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[1400px]">
-
         {/* Heading */}
         <div className="services-heading mb-16 border-b border-black/20 pb-10">
           <div className="mb-8 flex items-center justify-between">
@@ -186,31 +201,30 @@ function Services() {
         </div>
 
         {/* CTA */}
-        {/* CTA */}
-<section className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28">
-  <p className="mb-5 text-xs uppercase tracking-[0.3em] text-white/60">
-    Let's Create Something
-  </p>
+        <section className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28">
+          <p className="mb-5 text-xs uppercase tracking-[0.3em] text-white/60">
+            Let's Create Something
+          </p>
 
-  <h2 className="mx-auto max-w-4xl text-4xl font-black uppercase leading-tight tracking-[-0.06em] md:text-7xl">
-    Your Vision.
-    <br />
-    Our Perspective.
-  </h2>
+          <h2 className="mx-auto max-w-4xl text-4xl font-black uppercase leading-tight tracking-[-0.06em] md:text-7xl">
+            Your Vision.
+            <br />
+            Our Perspective.
+          </h2>
 
-  <p className="mx-auto mb-10 mt-6 max-w-lg text-sm leading-7 text-white/70">
-    Have a project in mind? Let's turn your ideas into photographs
-    that make an impression.
-  </p>
+          <p className="mx-auto mb-10 mt-6 max-w-lg text-sm leading-7 text-white/70">
+            Have a project in mind? Let's turn your ideas into photographs
+            that make an impression.
+          </p>
 
-  <Link
-  to="/bookings"
-  className="relative z-20 inline-flex min-h-14 items-center justify-center gap-4 rounded-full border-2 border-[#f2ebdf] bg-[#f2ebdf] px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] !text-[#151515] shadow-xl transition-all duration-300 hover:scale-105 hover:border-white hover:bg-white"
->
-  <span className="!text-[#151515]">Book A Session</span>
-  <HiArrowUpRight size={20} className="!text-[#151515]" />
-</Link>
-</section>
+          <Link
+            to="/bookings"
+            className="relative z-20 inline-flex min-h-14 items-center justify-center gap-4 rounded-full border-2 border-[#f2ebdf] bg-[#f2ebdf] px-10 py-5 text-sm font-bold uppercase tracking-[0.2em] !text-[#151515] shadow-xl transition-all duration-300 hover:scale-105 hover:border-white hover:bg-white"
+          >
+            <span className="!text-[#151515]">Book A Session</span>
+            <HiArrowUpRight size={20} className="!text-[#151515]" />
+          </Link>
+        </section>
       </div>
     </main>
   );
