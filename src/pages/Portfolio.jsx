@@ -131,7 +131,7 @@ const rawProjects = [
     description:
       "Visual content created to give brands a stronger identity. From product details to promotional imagery, every frame is designed with purpose.",
     // Placeholder: no product photos yet. Replace with a file in /public when you have one.
-    image: "/_MG_4678.jpeg",
+    image: "/_MG_4722.jpeg",
     focus: "50% 50%",
   },
 ];
