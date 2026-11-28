@@ -49,7 +49,6 @@ const services = [
 
 function Services() {
   const sectionRef = useRef(null);
-
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from(".services-heading", {
@@ -59,44 +58,35 @@ function Services() {
         ease: "power3.out",
       });
 
-      // Use fromTo with immediateRender: false + once so cards animate
-      // reliably regardless of when the trigger fires relative to mount.
-      gsap.fromTo(
-        ".service-card",
-        { y: 60, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.9,
-          stagger: 0.15,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: ".services-grid",
-            start: "top 85%",
-            once: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+      // 1. Immediately hide the cards and CTA before anything else happens
+      gsap.set(".service-card", { y: 60, autoAlpha: 0 });
+      gsap.set(".services-cta", { y: 40, autoAlpha: 0 });
 
-      gsap.fromTo(
-        ".services-cta",
-        { y: 40, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          immediateRender: false,
-          scrollTrigger: {
-            trigger: ".services-cta",
-            start: "top 90%",
-            once: true,
-            invalidateOnRefresh: true,
-          },
-        }
-      );
+      // 2. Animate them in when scrolled to
+      gsap.to(".service-card", {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.9,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".services-grid",
+          start: "top 85%",
+          once: true,
+        },
+      });
+
+      gsap.to(".services-cta", {
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.9,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: ".services-cta",
+          start: "top 90%",
+          once: true,
+        },
+      });
     }, sectionRef);
 
     return () => ctx.revert();
