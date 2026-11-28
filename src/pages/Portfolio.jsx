@@ -10,7 +10,7 @@ const rawProjects = [
     title: "INTRODUCTION",
     description:
       "Rooted in fashion, lifestyle, and beauty, my work explores the balance between concept and visual expression. From elevated product imagery to brand-focused storytelling, every image is crafted to communicate mood, identity, and sophistication through thoughtful creative direction.",
-    image: "/IMG_6842.jpg",
+    image: "/IMG_8872.jpg",
     focus: "50% 33%",
   },
   {
@@ -18,7 +18,7 @@ const rawProjects = [
     title: "PORTRAITS",
     description:
       "Every face tells a different story. This collection captures personality, confidence, and emotion through carefully composed portraits and expressive lighting.",
-    image: "/IMG_8522portrait.jpg",
+    image: "/IMG_1642.jpg",
     focus: "50% 35%",
   },
   {
@@ -34,7 +34,7 @@ const rawProjects = [
     title: "ALEX ARSH",
     description:
       "A visual identity built around creativity, perspective, and the art of seeing ordinary moments differently. Explore the vision behind the lens.",
-    image: "/IMG_8891.jpg",
+    image: "/IMG_4592.jpg",
     focus: "50% 35%",
   },
   {
@@ -42,7 +42,7 @@ const rawProjects = [
     title: "FASHION & STYLE",
     description:
       "A celebration of fashion, individuality, and personal expression. Bold styling and intentional composition come together to create striking visual stories.",
-    image: "/IMG_8872.jpg",
+    image: "/IMG_0036.JPG.jpeg",
     focus: "50% 35%",
   },
   {
@@ -66,7 +66,7 @@ const rawProjects = [
     title: "BEAUTY & CLASS",
     description:
       "An exploration of beauty through refined details, expressive portraits, and creative lighting. Simple ideas become timeless visual statements.",
-    image: "/IMG_6836.jpg",
+    image: "/IMG_1667.jpg",
     focus: "50% 28%",
   },
   {
@@ -74,7 +74,7 @@ const rawProjects = [
     title: "BEAUTY & CLASS",
     description:
       "Refined styling and polished details come together in a portrait built around poise and elegance.",
-    image: "/IMG_7640.jpg",
+    image: "/IMG_2217.jpg",
     focus: "50% 30%",
   },
   {
@@ -82,7 +82,7 @@ const rawProjects = [
     title: "BEAUTY & FACES",
     description:
       "A collection focused on expression, character, and individuality. Each portrait is designed to bring out the personality behind the image.",
-    image: "/IMG_7030.jpg",
+    image: "/IMG_6842.jpg",
     focus: "50% 60%",
   },
   {
@@ -90,7 +90,7 @@ const rawProjects = [
     title: "BEAUTY & FACES",
     description:
       "Soft colour, direct eye contact, and a simple setup let the face and expression lead the frame.",
-    image: "/IMG_7035.jpg",
+    image: "/IMG_7030.jpg",
     focus: "50% 62%",
   },
   {
@@ -106,7 +106,7 @@ const rawProjects = [
     title: "INTIMATE MOMENTS",
     description:
       "A beautiful story told through quiet moments and genuine connection. Every frame captures the atmosphere, emotion, and elegance of a special occasion.",
-    image: "/P1844905.jpg",
+    image: "/P1844893.jpg",
     focus: "50% 40%",
   },
   {
@@ -114,7 +114,7 @@ const rawProjects = [
     title: "CREATIVE CONCEPT",
     description:
       "Ideas brought to life through imagination and visual storytelling. Every concept begins with a vision and develops into a carefully crafted image.",
-    image: "/P1844893.jpg",
+    image: "/IMG_1636.jpg",
     focus: "50% 45%",
   },
   {
@@ -122,7 +122,7 @@ const rawProjects = [
     title: "CREATIVE CONCEPT",
     description:
       "Experimental visuals, distinctive compositions, and creative ideas come together in a collection that celebrates originality.",
-    image: "/IMG_6916.jpg",
+    image: "/IMG_1645.jpg",
     focus: "50% 62%",
   },
   {
@@ -131,7 +131,7 @@ const rawProjects = [
     description:
       "Visual content created to give brands a stronger identity. From product details to promotional imagery, every frame is designed with purpose.",
     // Placeholder: no product photos yet. Replace with a file in /public when you have one.
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1600",
+    image: "/_MG_4678.jpeg",
     focus: "50% 50%",
   },
 ];

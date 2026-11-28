@@ -32,7 +32,7 @@ function Home() {
       <section className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black px-6 pb-12 pt-32 text-[#F3EBDD] md:px-12">
         <img
           className="hero-image absolute inset-0 h-full w-full object-cover opacity-55"
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=2000&q=90"
+          src="/IMG_6766.jpg"
           alt="Portrait photography"
         />
 
@@ -120,14 +120,14 @@ function Home() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <img
             className="h-[450px] w-full object-cover md:h-[650px]"
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85"
+            src="/IMG_1653.jpg"
             alt="Portrait"
             loading="lazy"
           />
 
           <img
             className="mt-0 h-[450px] w-full object-cover md:mt-24 md:h-[650px]"
-            src=""
+            src="/public/P1844905.jpg"
             alt="Wedding photography"
             loading="lazy"
           />

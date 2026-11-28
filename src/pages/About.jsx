@@ -81,7 +81,7 @@ function About() {
       <section className="px-6 md:px-12">
         <div className="about-image relative h-[450px] overflow-hidden bg-black/10 md:h-[750px]">
           <img
-            src="Alex-Gallery/public/IMG_4592.jpg"
+            src="/IMG_4592.jpg"
             alt="Photographer portrait placeholder"
             className="h-full w-full object-cover"
           />
