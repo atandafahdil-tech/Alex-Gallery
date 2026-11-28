@@ -51,13 +51,8 @@ function Services() {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    // Force ScrollTrigger to recalculate positions after fonts/images load
-    const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 500);
-
     const ctx = gsap.context(() => {
-      // Heading Animation
+      // Animate heading normally
       gsap.from(".services-heading", {
         y: 60,
         opacity: 0,
@@ -65,39 +60,45 @@ function Services() {
         ease: "power3.out",
       });
 
-      // 1. Use ScrollTrigger.batch for reliable grid staggering
+      // Use ScrollTrigger.batch for the cards
+      // We ONLY animate Y here, avoiding CSS transition conflicts
       ScrollTrigger.batch(".service-card", {
-        start: "top 90%", // Trigger a bit earlier
-        once: true, // Fire only once
+        start: "top 85%",
+        once: true,
         onEnter: (batch) =>
-          gsap.to(batch, {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.9,
-            stagger: 0.15,
-            ease: "power3.out",
-            overwrite: true, // Prevents conflicts
-          }),
+          gsap.fromTo(
+            batch,
+            { y: 60, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.9,
+              stagger: 0.15,
+              ease: "power3.out",
+              overwrite: true,
+            }
+          ),
       });
 
-      // 2. CTA Animation
-      gsap.to(".services-cta", {
-        y: 0,
-        autoAlpha: 1,
-        duration: 0.9,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".services-cta",
-          start: "top 90%",
-          once: true,
-        },
-      });
+      // Animate CTA
+      gsap.fromTo(
+        ".services-cta",
+        { y: 40, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".services-cta",
+            start: "top 90%",
+            once: true,
+          },
+        }
+      );
     }, sectionRef);
 
-    return () => {
-      clearTimeout(timer);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
@@ -148,10 +149,9 @@ function Services() {
             return (
               <article
                 key={service.number}
-                // NOTE: Added inline styles for the initial hidden state here.
-                // This prevents GSAP from getting confused on mobile mounts.
-                style={{ opacity: 0, visibility: "hidden", transform: "translateY(60px)" }}
                 className="service-card group border border-black/20 bg-[#eee5d7] p-7 transition duration-500 hover:border-black hover:bg-[#151515] hover:text-[#f2ebdf] md:p-10"
+                // Added opacity-0 here so GSAP explicitly takes control of it
+                style={{ opacity: 0 }} 
               >
                 <div className="mb-12 flex items-center justify-between">
                   <span className="text-sm tracking-widest text-black/50 transition group-hover:text-white/50">
@@ -203,8 +203,7 @@ function Services() {
 
         {/* CTA */}
         <section 
-          // Same initial hidden state here
-          style={{ opacity: 0, visibility: "hidden", transform: "translateY(40px)" }}
+          style={{ opacity: 0 }}
           className="services-cta mt-24 border border-black bg-[#151515] px-6 py-20 text-center text-[#f2ebdf] md:px-12 md:py-28"
         >
           <p className="mb-5 text-xs uppercase tracking-[0.3em] text-white/60">
