@@ -11,7 +11,7 @@ import Pricing from "./pages/Pricing";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import Preloader from "./components/Preloader";
+import Preloader from "./components/PreLoader";
 
 function App() {
   return (
