@@ -50,7 +50,7 @@ const rawProjects = [
     title: "FASHION & LIFESTYLE",
     description:
       "From contemporary fashion to everyday lifestyle, this collection explores style, culture, and the details that make every look unique.",
-    image: "/IMG_7711.jpg",
+    image: "/WhatsApp Image 2026-11-30 at 20.04.12.jpeg",
     focus: "50% 42%",
   },
   {
