@@ -1,7 +1,16 @@
+
 import { useEffect, useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
 import gsap from "gsap";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
+
+const services = [
+  "Editorial Portrait Shoot",
+  "Fashion & Lifestyle Shoot",
+  "Brand / Product Shoot",
+  "Birthday or Corporate Shoot",
+  "Wedding Portrait Shoot",
+];
 
 function Bookings() {
   const pageRef = useRef(null);
@@ -55,6 +64,7 @@ function Bookings() {
       formRef.current.reset();
     } catch (err) {
       console.error("Booking submission failed:", err);
+
       setError(
         "Your booking could not be sent. Please check your connection and try again."
       );
@@ -140,13 +150,18 @@ Message: ${formData.get("message") || "No additional message"}
             onSubmit={handleSubmit}
             className="mt-16 grid grid-cols-1 gap-8 border-t border-black/20 pt-10 md:grid-cols-2"
           >
+            {/* Full Name */}
             <div>
-              <label className="mb-3 block text-xs uppercase tracking-widest">
+              <label
+                htmlFor="booking-name"
+                className="mb-3 block text-xs uppercase tracking-widest"
+              >
                 Full Name
               </label>
 
               <input
                 required
+                id="booking-name"
                 name="name"
                 type="text"
                 autoComplete="name"
@@ -155,13 +170,18 @@ Message: ${formData.get("message") || "No additional message"}
               />
             </div>
 
+            {/* Email Address */}
             <div>
-              <label className="mb-3 block text-xs uppercase tracking-widest">
+              <label
+                htmlFor="booking-email"
+                className="mb-3 block text-xs uppercase tracking-widest"
+              >
                 Email Address
               </label>
 
               <input
                 required
+                id="booking-email"
                 name="email"
                 type="email"
                 autoComplete="email"
@@ -170,13 +190,18 @@ Message: ${formData.get("message") || "No additional message"}
               />
             </div>
 
+            {/* Photography Service */}
             <div>
-              <label className="mb-3 block text-xs uppercase tracking-widest">
+              <label
+                htmlFor="booking-service"
+                className="mb-3 block text-xs uppercase tracking-widest"
+              >
                 Photography Service
               </label>
 
               <select
                 required
+                id="booking-service"
                 name="service"
                 defaultValue=""
                 className="w-full border-b border-black/30 bg-transparent py-4 outline-none focus:border-black"
@@ -184,20 +209,27 @@ Message: ${formData.get("message") || "No additional message"}
                 <option value="" disabled>
                   Select a service
                 </option>
-                <option>Editorial Shoot</option>
-                <option>Fashion Shoot</option>
-                <option>Brand/Product Shoot</option>
-                <option>Birthday & Corporate Shoot</option>
+
+                {services.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
               </select>
             </div>
 
+            {/* Preferred Date */}
             <div>
-              <label className="mb-3 block text-xs uppercase tracking-widest">
+              <label
+                htmlFor="booking-date"
+                className="mb-3 block text-xs uppercase tracking-widest"
+              >
                 Preferred Date
               </label>
 
               <input
                 required
+                id="booking-date"
                 name="date"
                 type="date"
                 min={new Date().toLocaleDateString("en-CA")}
@@ -205,13 +237,18 @@ Message: ${formData.get("message") || "No additional message"}
               />
             </div>
 
+            {/* Session Details */}
             <div className="md:col-span-2">
-              <label className="mb-3 block text-xs uppercase tracking-widest">
+              <label
+                htmlFor="booking-message"
+                className="mb-3 block text-xs uppercase tracking-widest"
+              >
                 Tell Us About Your Session
               </label>
 
               <textarea
                 required
+                id="booking-message"
                 name="message"
                 rows="5"
                 placeholder="Your ideas, location, and anything else we should know..."
@@ -219,12 +256,14 @@ Message: ${formData.get("message") || "No additional message"}
               />
             </div>
 
+            {/* Error Message */}
             {error && (
               <p role="alert" className="text-sm text-red-700 md:col-span-2">
                 {error}
               </p>
             )}
 
+            {/* Submit Buttons */}
             <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap md:col-span-2">
               <button
                 type="submit"
@@ -232,6 +271,7 @@ Message: ${formData.get("message") || "No additional message"}
                 className="flex w-fit items-center gap-5 bg-black px-7 py-5 text-xs uppercase tracking-widest text-[#F3EBDD] transition hover:bg-black/80 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Sending Request..." : "Submit Booking Request"}
+
                 {!loading && <FaArrowRight />}
               </button>
 

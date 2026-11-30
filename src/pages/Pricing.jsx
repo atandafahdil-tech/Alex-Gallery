@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
@@ -9,54 +10,100 @@ gsap.registerPlugin(ScrollTrigger);
 const packages = [
   {
     number: "01",
-    title: "Editorial Shoot",
+    title: "Editorial Portrait Shoot",
+    price: "₦115,000",
     subtitle: "Creative storytelling",
     description:
-      "For creative concepts, editorial stories, artistic portraits, and personal projects.",
+      "Creative, story-driven photography that brings concepts, ideas, and visual stories to life.",
     features: [
-      "Creative photography",
-      "Concept-based sessions",
-      "Professional image editing",
-      "Custom shoot planning",
+      "Creative Direction",
+      "Mood Board Submission",
+      "5 Editorial Pieces",
+      "1 Hour Shoot Time",
+    ],
+    addOns: [
+      "Extra Images: ₦12,000",
+      "Extra Shooting Hours: ₦25,000/hr",
+      "Reel Content: ₦70,000",
+      "Editorial Make Up: ₦80,000",
     ],
   },
   {
     number: "02",
-    title: "Fashion Shoot",
+    title: "Fashion & Lifestyle Shoot",
+    price: "₦100,000",
     subtitle: "Style meets creativity",
     description:
-      "For fashion portfolios, models, designers, lookbooks, and fashion campaigns.",
+      "Striking fashion photography for models, designers, portfolios, lookbooks, and campaigns.",
     features: [
-      "Fashion photography",
-      "Model portfolio sessions",
-      "Lookbook photography",
-      "Professional image editing",
+      "Stylist Recommendations",
+      "Mood Board Submission",
+      "5 Fashion Images",
+      "1 Hour Shoot Time",
+    ],
+    addOns: [
+      "Extra Images: ₦10,000",
+      "Extra Shooting Hours: ₦25,000/hr",
+      "Reel Content: ₦70,000",
+      "Stylist: ₦150,000 – ₦250,000 (Depending on Recommendations)",
     ],
   },
   {
     number: "03",
     title: "Brand / Product Shoot",
+    price: "₦400,000",
     subtitle: "Make your brand stand out",
     description:
-      "For businesses and brands looking for quality product images and promotional visuals.",
+      "Professional product and brand imagery designed to showcase your business and its identity.",
     features: [
-      "Product photography",
-      "Brand-focused visuals",
-      "Promotional content",
-      "Professional image editing",
+      "Mood Board Submission",
+      "40 Brand/Product Images",
+      "6 Hour Shoot Time",
     ],
+    addOns: [
+      "Extra Images: ₦7,500",
+      "Extra 3 Hours: ₦60,000",
+      "Reel Campaign Videos: ₦80,000",
+      "Professional Campaign Video: ₦250,000",
+    ],
+    note: "Location & studio fee is solely on the client.",
   },
   {
     number: "04",
-    title: "Birthday & Corporate Shoot",
+    title: "Birthday or Corporate Shoot",
+    price: "₦85,000",
     subtitle: "Moments worth remembering",
     description:
-      "For birthday celebrations, corporate gatherings, and special occasions.",
+      "Capturing important celebrations, professional gatherings, and memorable occasions.",
     features: [
-      "Event photography",
-      "Professional coverage",
-      "Edited event photographs",
-      "Special moment documentation",
+      "Mood Board Submission",
+      "5 Portraits",
+      "1 Hour Shoot Time",
+    ],
+    addOns: [
+      "Extra Images: ₦10,000",
+      "Extra Shooting Hours: ₦25,000/hr",
+      "Reel Content: ₦70,000",
+      "Beauty Make Up: ₦70,000",
+    ],
+  },
+  {
+    number: "05",
+    title: "Wedding Portrait Shoot",
+    price: "₦150,000",
+    subtitle: "Your special moments",
+    description:
+      "Beautiful wedding portraits capturing the emotion, elegance, and memories of your special day.",
+    features: [
+      "Mood Board Submission",
+      "8 Wedding Images",
+      "1 Hour Shoot Time",
+    ],
+    addOns: [
+      "Extra Images: ₦10,000",
+      "Extra Shooting Hours: ₦25,000/hr",
+      "Reel Content: ₦70,000",
+      "Beauty Make Up: ₦70,000",
     ],
   },
 ];
@@ -73,7 +120,6 @@ function Pricing() {
         ease: "power3.out",
       });
 
-      // Animate cards upward without fading them out.
       gsap.from(".pricing-card", {
         y: 40,
         duration: 0.8,
@@ -134,7 +180,7 @@ function Pricing() {
             </p>
 
             <span className="text-xs uppercase tracking-[0.2em] text-black/50">
-              Four Photography Packages
+              Five Photography Packages
             </span>
           </div>
         </div>
@@ -146,6 +192,7 @@ function Pricing() {
               key={pkg.number}
               className="pricing-card group flex flex-col border border-black/20 bg-[#f8f1e7] p-7 text-[#151515] transition duration-500 hover:border-black hover:bg-[#151515] hover:text-[#f2ebdf] md:p-10"
             >
+              {/* Card Header */}
               <div className="mb-10 flex items-center justify-between">
                 <span className="text-sm tracking-widest text-black/50 transition group-hover:text-white/50">
                   / {pkg.number}
@@ -168,21 +215,23 @@ function Pricing() {
                 {pkg.description}
               </p>
 
+              {/* Package Price */}
               <div className="mb-8 border-y border-black/20 py-6 transition group-hover:border-white/20">
                 <p className="mb-2 text-[10px] uppercase tracking-[0.2em] text-black/50 transition group-hover:text-white/50">
                   Package Pricing
                 </p>
 
                 <p className="text-2xl font-bold uppercase tracking-tight">
-                  Price on Request
+                  {pkg.price}
                 </p>
 
                 <p className="mt-2 text-xs text-black/50 transition group-hover:text-white/50">
-                  Contact us for a personalised quotation.
+                  Additional services are available at extra cost.
                 </p>
               </div>
 
-              <div className="mb-10 flex-1">
+              {/* Package Highlights */}
+              <div className="mb-8">
                 <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-black/50 transition group-hover:text-white/50">
                   Package Highlights
                 </p>
@@ -203,13 +252,47 @@ function Pricing() {
                 </ul>
               </div>
 
-              <Link
-                to="/bookings"
-                className="flex w-full items-center justify-between border border-[#151515] bg-[#f2ebdf] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] !text-[#151515] transition-colors duration-300 hover:!border-white hover:!bg-white hover:!text-[#151515] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current active:scale-[0.99]"
-              >
-                <span>Request This Package</span>
-                <HiArrowUpRight size={19} />
-              </Link>
+              {/* Add-Ons */}
+              {pkg.addOns && pkg.addOns.length > 0 && (
+                <div className="mb-8 border-t border-black/20 pt-6 transition group-hover:border-white/20">
+                  <p className="mb-5 text-[10px] uppercase tracking-[0.25em] text-black/50 transition group-hover:text-white/50">
+                    Available Add-Ons
+                  </p>
+
+                  <ul className="space-y-3">
+                    {pkg.addOns.map((addOn) => (
+                      <li
+                        key={addOn}
+                        className="flex items-start gap-3 text-sm leading-6"
+                      >
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-black transition group-hover:bg-[#f2ebdf]" />
+                        {addOn}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Special Note */}
+              {pkg.note && (
+                <div className="mb-8 border-l-2 border-black/30 pl-4 transition group-hover:border-white/50">
+                  <p className="text-xs leading-6 text-black/65 transition group-hover:text-white/65">
+                    <span className="font-bold uppercase">Note:</span>{" "}
+                    {pkg.note}
+                  </p>
+                </div>
+              )}
+
+              {/* Booking Button */}
+              <div className="mt-auto pt-4">
+                <Link
+                  to="/bookings"
+                  className="flex w-full items-center justify-between border border-[#151515] bg-[#f2ebdf] px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] !text-[#151515] transition-colors duration-300 hover:!border-white hover:!bg-white hover:!text-[#151515] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current active:scale-[0.99]"
+                >
+                  <span>Request This Package</span>
+                  <HiArrowUpRight size={19} />
+                </Link>
+              </div>
             </article>
           ))}
         </div>

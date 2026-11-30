@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
@@ -17,7 +18,7 @@ function Home() {
       });
 
       gsap.from(".hero-image", {
-        scale: 1.15,
+        scale: 1,
         duration: 1.8,
         ease: "power3.out",
       });
@@ -31,8 +32,8 @@ function Home() {
       {/* Hero */}
       <section className="relative flex min-h-screen flex-col justify-end overflow-hidden bg-black px-6 pb-12 pt-32 text-[#F3EBDD] md:px-12">
         <img
-          className="hero-image absolute inset-0 h-full w-full object-cover opacity-55"
-          src="/IMG_6766.jpg"
+          className="hero-image absolute inset-0 h-full w-full object-cover object-[center_20%] opacity-55"
+          src="/image.png"
           alt="Portrait photography"
         />
 
@@ -104,6 +105,7 @@ function Home() {
             <p className="mb-4 text-xs uppercase tracking-[0.4em] text-white/50">
               Selected Works / 01
             </p>
+
             <h2 className="text-4xl font-bold tracking-tight md:text-7xl">
               The Gallery.
             </h2>
@@ -127,7 +129,7 @@ function Home() {
 
           <img
             className="mt-0 h-[450px] w-full object-cover md:mt-24 md:h-[650px]"
-            src="/public/P1844905.jpg"
+            src="/P1844905.jpg"
             alt="Wedding photography"
             loading="lazy"
           />
@@ -152,26 +154,31 @@ function Home() {
         </h2>
 
         <div className="border-t border-black/20">
-          {["Portraits", "Weddings", "Events", "Fashion & Lifestyle"].map(
-            (service, index) => (
-              <Link
-                key={service}
-                to="/services"
-                className="group flex items-center justify-between border-b border-black/20 py-7 transition hover:px-4"
-              >
-                <div className="flex items-center gap-8">
-                  <span className="text-xs text-black/40">
-                    0{index + 1}
-                  </span>
-                  <h3 className="text-2xl font-medium md:text-4xl">
-                    {service}
-                  </h3>
-                </div>
+          {[
+            "Editorial Portraits",
+            "Wedding Portraits",
+            "Events",
+            "Fashion & Lifestyle Portraits",
+            "Beauty & Class Portraits",
+          ].map((service, index) => (
+            <Link
+              key={service}
+              to="/services"
+              className="group flex items-center justify-between border-b border-black/20 py-7 transition hover:px-4"
+            >
+              <div className="flex items-center gap-8">
+                <span className="text-xs text-black/40">
+                  0{index + 1}
+                </span>
 
-                <FaArrowRight className="transition-transform group-hover:-rotate-45" />
-              </Link>
-            )
-          )}
+                <h3 className="text-2xl font-medium md:text-4xl">
+                  {service}
+                </h3>
+              </div>
+
+              <FaArrowRight className="transition-transform group-hover:-rotate-45" />
+            </Link>
+          ))}
         </div>
       </section>
 
