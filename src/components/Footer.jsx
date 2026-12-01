@@ -1,6 +1,29 @@
-import { FaInstagram, FaFacebookF, FaTiktok } from "react-icons/fa";
+
+import {
+  FaInstagram,
+  FaTiktok,
+  FaPinterestP,
+} from "react-icons/fa";
 
 function Footer() {
+  const socials = [
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/arshgallery_/",
+      icon: FaInstagram,
+    },
+    {
+      name: "Pinterest",
+      url: "https://pin.it/5aMcNal6w",
+      icon: FaPinterestP,
+    },
+    {
+      name: "TikTok",
+      url: "https://www.tiktok.com/@arsh.gallery",
+      icon: FaTiktok,
+    },
+  ];
+
   return (
     <footer className="bg-black text-white px-6 py-8">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row">
@@ -8,36 +31,20 @@ function Footer() {
           © {new Date().getFullYear()} Alex-Gallery. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-5">
-          <a
-            href="https://www.instagram.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Instagram"
-            className="text-gray-400 transition hover:text-white"
-          >
-            <FaInstagram size={20} />
-          </a>
-
-          <a
-            href="https://www.facebook.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            className="text-gray-400 transition hover:text-white"
-          >
-            <FaFacebookF size={20} />
-          </a>
-
-          <a
-            href="https://www.tiktok.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="TikTok"
-            className="text-gray-400 transition hover:text-white"
-          >
-            <FaTiktok size={20} />
-          </a>
+        <div className="flex items-center gap-6">
+          {socials.map(({ name, url, icon: Icon }) => (
+            <a
+              key={name}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={name}
+              title={name}
+              className="text-gray-400 transition duration-300 hover:text-white hover:-translate-y-1"
+            >
+              <Icon size={21} />
+            </a>
+          ))}
         </div>
       </div>
     </footer>

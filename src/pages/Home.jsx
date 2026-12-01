@@ -156,10 +156,10 @@ function Home() {
         <div className="border-t border-black/20">
           {[
             "Editorial Portraits",
-            "Wedding Portraits",
-            "Events",
             "Fashion & Lifestyle Portraits",
             "Beauty & Class Portraits",
+            "Wedding Portraits",
+            "Events",
           ].map((service, index) => (
             <Link
               key={service}
