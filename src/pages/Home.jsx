@@ -122,7 +122,7 @@ function Home() {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <img
             className="h-[450px] w-full object-cover md:h-[650px]"
-            src="/IMG_1653.jpg"
+            src="\WhatsApp Image 2026-12-01 at 15.25.39.jpeg"
             alt="Portrait"
             loading="lazy"
           />
